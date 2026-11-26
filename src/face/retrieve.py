@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import torch
 from facenet_pytorch import MTCNN, InceptionResnetV1
-from PIL import Image
+from PIL import Image, ImageOps
 import numpy as np
 
 from src.analysis.conditions import get_condition
@@ -44,13 +44,15 @@ def embed_face_from_box(image_path: str, box):
     then embed it with FaceNet. Used when we have ground-truth face annotations
     instead of relying on MTCNN detection.
     """
-    img = Image.open(image_path).convert("RGB")
+    img = Image.open(image_path)
+    img = ImageOps.exif_transpose(img)  # fix: apply EXIF rotation before cropping with annotation boxes
+    img = img.convert("RGB")
     x, y, w, h = box
     face_crop = img.crop((x, y, x + w, y + h)).resize((160, 160))
 
     face_array = np.array(face_crop).astype("float32")
     face_tensor = torch.tensor(face_array).permute(2, 0, 1).unsqueeze(0) / 255.0
-    face_tensor = (face_tensor - 0.5) / 0.5  # normalize to [-1, 1], matching facenet-pytorch's convention
+    face_tensor = (face_tensor - 0.5) / 0.5
 
     with torch.no_grad():
         embedding = resnet(face_tensor.to(device))
@@ -133,7 +135,9 @@ def run_full_evaluation(photo_dir: str, gallery: dict, out_csv_path: str):
 
 
 def embed_image(image_path: str):
-    img = Image.open(image_path).convert("RGB")
+    img = Image.open(image_path)
+    img = ImageOps.exif_transpose(img)
+    img = img.convert("RGB")
     face_tensor = mtcnn(img)
     if face_tensor is None:
         return None
