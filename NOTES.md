@@ -27,3 +27,43 @@
 - EXIF check: photos with orientation 6 vs without give similar OCR accuracy (0.781 vs 0.774), so the rotation handling is consistent.
 - **Caveat on `ocr_drop`:** the clean baseline is a scan, and scans are noisier than templates (card is about 1,000 px wide in the scan, upscaled to the template frame). 36.8% of photos have a negative drop, and per-document scan accuracy varies (e.g. alb_id_01: scan 0.50, photo 0.90). Per-condition means are stable; per-photo drops carry noise from the scan baseline. Decide with Rajvi whether the failure threshold for the 2x2 tables is on `ocr_drop` or on `ocr_char_acc`, and show sensitivity.
 - Open: the face results must be re-run with EXIF rotation before the join (see Data section).
+
+## 2026-11-27: Joint analysis, definitions (Naman, to confirm with Rajvi)
+- Code: `src/analysis/outcomes.py`, `src/analysis/bootstrap.py`; outputs in `results/analysis/`.
+- Face failure = `face_top1_hit == 0`.
+- OCR failure, primary = `ocr_drop > 0.20`. Reason: a drop below -0.20 can only be noise and occurs in 1.8% of photos, a drop above 0.20 in 17.6%. Reported alongside: drop > 0.10, drop > 0.30, accuracy < 0.50 / 0.60 / 0.70. **The primary was fixed after earlier previews at 0.20 had been seen**, so always report all six.
+- Intervals: 10,000 bootstrap resamples of photos, seed 5330, percentile 95%. "Within condition" removes each condition's mean from both variables and resamples inside conditions.
+- Tables with an expected "both" count below 5 are flagged `sparse`; their intervals and zeros are not findings.
+
+## 2026-11-27: Where the damage falls, plan written before looking at any outcome link
+- Question: do face and OCR fail on different photos because damage lands on different parts of the card?
+- Regions, on the rectified (template-frame) image: the template `face` box, and every scored text-field box. Same boxes on the photo and on the clean scan of the same document.
+- Measures per region, each relative to the clean scan: `glare` = share of pixels >= 235, minus the same on the scan; `bright` = mean grey difference; `contrast` = log ratio of grey std; `sharp` = log ratio of Laplacian variance. Geometry per photo: card size in photo pixels, tilt (largest corner deviation from 90 degrees).
+- The glare cutoff 235 was chosen from pixel values only (scans have ~0.03-0.2% of pixels that bright; highlight photos clearly more), not from failures.
+- No pixel similarity to the template is used: for the face region that would nearly repeat the retrieval itself.
+- Tests: (1) within condition, are face-region and text-region damage correlated? (2) cross-validated logistic regression (condition only; + face-region; + text-region; + both; + geometry) predicting face failure and OCR failure, compared by AUC with bootstrap intervals; the hypothesis predicts face-region measures help the face task more than text-region ones, and the reverse for OCR. (3) field level: within the same photo, do more damaged fields lose more accuracy than their own scan? Intervals resample photos.
+- Measures need the clean scan, so they explain failures but are not a deployable quality gate.
+
+## 2026-11-27: First analysis results (preliminary until the OCR-failure definition is agreed)
+Run: `python -m src.analysis.outcomes`, `python -m src.analysis.bootstrap`, `python -m src.analysis.quality`, `python -m src.analysis.region_damage` (`PYTHONPATH=.`).
+
+### Do the same photos fail?
+- Pooled r(face failure, OCR drop) = +0.063, 95% CI [+0.006, +0.125]. Without highlight: 0.000. Within condition: -0.025 [-0.075, +0.028].
+- Primary definition: 36 photos fail both; 26 expected if unrelated across all photos, 37 expected when compared within condition (permutation p = 0.79). No definition shows more overlap than chance within condition (drop > 0.30 shows less: 20 vs 27, p = 0.05).
+- The pooled link is significant for 3 of 6 definitions only. Most per-condition tables are sparse (expected "both" < 5); the negative intervals for cloth_bg and keyboard_bg come from zero overlap among 8-12 face failures and are not findings.
+
+### Where does the damage fall?
+- Test 1 (planned): face-region and text-region damage go together within a condition (r: brightness 0.67, sharpness 0.68, contrast 0.34, glare 0.32). So location cannot be the whole explanation.
+- Test 2 (planned), within-condition AUC. Face failure: face region 0.57, text region 0.46 (difference 0.11 [0.03, 0.18]; weak, and a below-0.5 score for uninformative features can overstate the gap). OCR failure: text region 0.78, face region 0.59 (difference 0.19 [0.13, 0.25]).
+- Test 3 (planned): within a photo, brighter / more glared / blurrier fields lose more accuracy (r 0.31 / 0.19 / -0.22; in highlight 0.66 / 0.42 / -0.51). Fields with <=1% extra glare: photo accuracy 0.78; with >50%: 0.14 (scan 0.87).
+- Exploratory (added after the plan), highlight photos: face failure is ranked by face-region brightness (AUC 0.86) and glare (0.86), not by text-region brightness (0.48) or glare (0.53). Failed faces: face region +54 grey levels over the scan, successful: -6; text region +17 in both groups. OCR failure leans the other way (text brightness 0.72 vs face 0.56). Based on 31 face failures.
+- Exploratory, outside highlight (117 face failures): no measure on either region predicts face failure (AUC 0.45-0.55). OCR failure is still predicted by text contrast and sharpness (0.78 and 0.70 in the "less is worse" direction).
+- Fixed during the work: pooling predictions across cross-validation folds biased AUC (the condition-only model scored 0.19 inside conditions). Pairs are now only compared inside a fold.
+- Open: what causes face failures outside highlight? Needs the clean-scan face baseline (does the same document already fail on its scan?).
+
+## 2026-11-27 (later): CORRECTION, field boxes are often off target on phone photos
+- Found while making example figures: bent or tilted cards (passport pages especially) are not flattened by the 4-corner warp, so template field boxes can miss the text.
+- Diagnostic (template-matching around each box, `outputs/diagnostics/`, indicative only): photo fields 73% on target, 21% shifted by > 25% of the box size, 7% unsure (scans: 90% / 10% / 0%). Mean accuracy drop: on target 0.009, shifted 0.21, unsure 0.55. Outside highlight, 80 of 104 OCR failures have >= 30% of fields shifted.
+- Consequences: `results/ocr_results.csv` mixes alignment error with capture damage. **Do not quote** the per-condition OCR drops, the "no link between the same photos" result, or "outside glare OCR failures follow blur and low contrast" until alignment is fixed and everything is re-run.
+- Indicative only: leaving shifted fields out, projective_dist drop 0.078 -> 0.041, outdoors 0.084 -> 0.054; within-condition r -0.025 -> +0.026 (on-target fields only: +0.072). On-target fields, within photo: contrast / sharpness r about -0.04 / -0.03 (was -0.11).
+- Not affected: face results, and the glare portrait finding (re-measured on each image's own face box: AUC 0.86 brightness, +54 vs -6 grey levels).
