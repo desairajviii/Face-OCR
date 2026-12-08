@@ -21,10 +21,6 @@ DOC_TYPES = [
 
 
 def load_face_box(annotations_path: str, filename: str):
-    """
-    Given a MIDV-2020 annotation JSON and an image filename (e.g. '00.jpg'),
-    return the face region's (x, y, width, height), or None if not found.
-    """
     with open(annotations_path) as f:
         data = json.load(f)
 
@@ -39,13 +35,8 @@ def load_face_box(annotations_path: str, filename: str):
 
 
 def embed_face_from_box(image_path: str, box):
-    """
-    Crop the face region from an image using a known (x, y, width, height) box,
-    then embed it with FaceNet. Used when we have ground-truth face annotations
-    instead of relying on MTCNN detection.
-    """
     img = Image.open(image_path)
-    img = ImageOps.exif_transpose(img)  # fix: apply EXIF rotation before cropping with annotation boxes
+    img = ImageOps.exif_transpose(img)
     img = img.convert("RGB")
     x, y, w, h = box
     face_crop = img.crop((x, y, x + w, y + h)).resize((160, 160))
@@ -60,10 +51,6 @@ def embed_face_from_box(image_path: str, box):
 
 
 def build_gallery(templates_dir: str):
-    """
-    Embed every template face across all 10 document types.
-    Returns {doc_id: embedding}, where doc_id is '<doctype>_<index>', e.g. 'alb_id_00'.
-    """
     gallery = {}
     templates_dir = Path(templates_dir)
 
@@ -85,7 +72,6 @@ def build_gallery(templates_dir: str):
 
 
 def retrieve_top1(query_embedding, gallery: dict):
-    """Return (best_match_id, cosine_similarity) for a query embedding against the gallery."""
     best_id, best_score = None, -1.0
     for doc_id, gallery_emb in gallery.items():
         score = torch.nn.functional.cosine_similarity(
@@ -97,10 +83,6 @@ def retrieve_top1(query_embedding, gallery: dict):
 
 
 def run_full_evaluation(photo_dir: str, gallery: dict, out_csv_path: str):
-    """
-    Run face retrieval on every photo across all 10 document types,
-    writing results to a CSV: doc_id, condition, face_top1_hit, face_top1_match_id, face_similarity
-    """
     photo_dir = Path(photo_dir)
     rows = []
 
@@ -110,19 +92,57 @@ def run_full_evaluation(photo_dir: str, gallery: dict, out_csv_path: str):
 
         for image_path in sorted(images_dir.glob("*.jpg")):
             filename = image_path.name
-            index = int(image_path.stem)  # e.g. "00.jpg" -> 0
+            index = int(image_path.stem)
             condition = get_condition(index)
             doc_id = f"{doc_type}_{image_path.stem}"
 
             box = load_face_box(str(annotations_path), filename)
             if box is None:
-                rows.append([doc_id, condition, 0, "", 0.0])  # no face box = treat as miss
+                rows.append([doc_id, condition, 0, "", 0.0])
                 continue
 
             query_emb = embed_face_from_box(str(image_path), box)
             match_id, score = retrieve_top1(query_emb, gallery)
             is_hit = int(match_id == doc_id)
             rows.append([doc_id, condition, is_hit, match_id, round(score, 4)])
+
+        print(f"Finished {doc_type}")
+
+    with open(out_csv_path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["doc_id", "condition", "face_top1_hit", "face_top1_match_id", "face_similarity"])
+        writer.writerows(rows)
+
+    print(f"Done. Wrote {len(rows)} rows to {out_csv_path}")
+
+
+def run_clean_scan_evaluation(scan_dir: str, gallery: dict, out_csv_path: str):
+    """
+    Run face retrieval on the clean (undamaged) scans, writing results to a CSV
+    with the same columns as run_full_evaluation, labeled condition="clean_scan".
+    This gives a best-case face-retrieval accuracy to compare against the
+    degraded phone-photo accuracy, the same way ocr_clean_acc works for OCR.
+    """
+    scan_dir = Path(scan_dir)
+    rows = []
+
+    for doc_type in DOC_TYPES:
+        annotations_path = scan_dir / "annotations" / f"{doc_type}.json"
+        images_dir = scan_dir / "images" / doc_type
+
+        for image_path in sorted(images_dir.glob("*.jpg")):
+            filename = image_path.name
+            doc_id = f"{doc_type}_{image_path.stem}"
+
+            box = load_face_box(str(annotations_path), filename)
+            if box is None:
+                rows.append([doc_id, "clean_scan", 0, "", 0.0])
+                continue
+
+            query_emb = embed_face_from_box(str(image_path), box)
+            match_id, score = retrieve_top1(query_emb, gallery)
+            is_hit = int(match_id == doc_id)
+            rows.append([doc_id, "clean_scan", is_hit, match_id, round(score, 4)])
 
         print(f"Finished {doc_type}")
 
