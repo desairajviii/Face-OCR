@@ -5,10 +5,14 @@
     python -m ocr.run_ocr --source template     # sanity check only (clean upper bound of the pipeline)
 
 One row per (document, field). Fixed settings, identical for every source:
-grayscale input, no thresholding, --psm 7 (single text line), a fixed 10 px
-replicated border around each crop, language chosen per document type (LANG).
+grayscale input, no thresholding, --psm 7 (single text line), the crop padding
+and constant border set in ocr/rectify.py, language chosen per document type (LANG).
 Rotated-text fields, single-character fields and the optional upscaling are
 decided from the template box geometry only (see plan()).
+
+Each field box is first moved to where its text sits on the rectified image
+(ocr/align.py; switch off with OCR_ALIGN=0). The shift, correlation peak and
+status of every field are written next to its score.
 """
 import argparse
 import csv
@@ -22,8 +26,9 @@ os.environ.setdefault("OMP_THREAD_LIMIT", "1")  # one thread per worker; paralle
 import cv2  # noqa: E402
 import pytesseract  # noqa: E402
 
+from ocr.align import aligned_fields  # noqa: E402
 from ocr.common import (  # noqa: E402
-    DOC_TYPES, LANG, REPO_ROOT, TESSDATA_DIR, char_accuracy, get_text_fields, normalize_text,
+    DOC_TYPES, LANG, REPO_ROOT, TESSDATA_DIR, char_accuracy, normalize_text,
 )
 from ocr.rectify import crop_field, rectify  # noqa: E402
 
@@ -39,7 +44,7 @@ SINGLE_CHAR_ASPECT = 1.2  # w/h below this (and not rotated): single character -
 ROT_DIR = {("rus_internalpassport", "number"): "ccw", ("est_id", "number3"): "cw", ("fin_id", "birth_date_22"): "ccw"}
 MIN_H = int(os.environ.get("OCR_MIN_H", "0"))  # upscale crops so text height >= MIN_H px (0 = off)
 
-FIELDS = ["doc_id", "source", "code", "field", "truth", "pred", "char_acc", "lang"]
+FIELDS = ["doc_id", "source", "code", "field", "truth", "pred", "char_acc", "lang", "dx", "dy", "align_peak", "align_status"]
 
 
 def plan(code, name, box):
@@ -59,15 +64,17 @@ def ocr_document(job):
     doc_id = f"{code}_{stem}"
     rect = rectify(source, code, filename)
     rows = []
-    for name, box, truth in get_text_fields(code, filename):
-        rot, psm, scale = plan(code, name, box)
-        crop = crop_field(rect, box)
+    for f in aligned_fields(source, code, filename, rect=rect):
+        name, truth = f.name, f.truth
+        rot, psm, scale = plan(code, name, f.template_box)  # decisions use the template geometry only
+        crop = crop_field(rect, f.box)
         if rot is not None:
             crop = cv2.rotate(crop, rot)
         if scale > 1.0:
             crop = cv2.resize(crop, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
         pred = normalize_text(pytesseract.image_to_string(crop, lang=LANG[code], config=f"--psm {psm}"))
-        rows.append([doc_id, source, code, name, truth, pred, round(char_accuracy(pred, truth), 4), LANG[code]])
+        rows.append([doc_id, source, code, name, truth, pred, round(char_accuracy(pred, truth), 4), LANG[code],
+                     f.dx, f.dy, round(f.peak, 4), f.status])
     return rows
 
 
@@ -77,13 +84,15 @@ def main():
     ap.add_argument("--types", nargs="*", default=DOC_TYPES)
     ap.add_argument("--limit", type=int, default=100, help="documents per type (default: all 100)")
     ap.add_argument("--first", type=int, default=0, help="start at this document index")
+    ap.add_argument("--every", type=int, default=1, help="use every Nth document index (quick checks across all conditions)")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
     out = Path(args.out or REPO_ROOT / "outputs" / f"ocr_fields_{args.source}.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
-    jobs = [(args.source, c, f"{i:02d}.jpg") for c in args.types for i in range(args.first, args.first + args.limit)]
+    jobs = [(args.source, c, f"{i:02d}.jpg") for c in args.types
+            for i in range(args.first, args.first + args.limit) if i % args.every == 0]
     print(f"{args.source}: {len(jobs)} documents, {args.workers} workers, min-height={MIN_H or 'off'}")
 
     t0, n_fields = time.time(), 0

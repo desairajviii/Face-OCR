@@ -1,0 +1,91 @@
+outcome,scope,measure,auc,ci_low,ci_high
+face failure,"all, within condition",face_glare,0.565,0.5147,0.6168
+face failure,"all, within condition",face_bright,0.5543,0.4976,0.612
+face failure,"all, within condition",face_contrast,0.4415,0.3864,0.4943
+face failure,"all, within condition",face_sharp,0.4722,0.4173,0.5254
+face failure,"all, within condition",text_glare,0.5422,0.4941,0.5884
+face failure,"all, within condition",text_bright,0.4905,0.4354,0.5472
+face failure,"all, within condition",text_contrast,0.4917,0.4364,0.5504
+face failure,"all, within condition",text_sharp,0.5065,0.449,0.5635
+face failure,"all, within condition",card_px,0.474,0.4176,0.5336
+face failure,"all, within condition",tilt,0.5131,0.4565,0.569
+face failure,highlight only,face_glare,0.8216,0.7082,0.9172
+face failure,highlight only,face_bright,0.8541,0.7452,0.9438
+face failure,highlight only,face_contrast,0.2828,0.1606,0.4179
+face failure,highlight only,face_sharp,0.4918,0.3801,0.6145
+face failure,highlight only,text_glare,0.5369,0.4196,0.6543
+face failure,highlight only,text_bright,0.4909,0.3664,0.6167
+face failure,highlight only,text_contrast,0.583,0.4653,0.6931
+face failure,highlight only,text_sharp,0.5736,0.4577,0.6892
+face failure,highlight only,card_px,0.4338,0.3098,0.5529
+face failure,highlight only,tilt,0.4091,0.3015,0.5241
+face failure,"all but highlight, within condition",face_glare,0.5294,0.4751,0.5829
+face failure,"all but highlight, within condition",face_bright,0.5127,0.453,0.5737
+face failure,"all but highlight, within condition",face_contrast,0.4635,0.4038,0.5205
+face failure,"all but highlight, within condition",face_sharp,0.4694,0.4089,0.5291
+face failure,"all but highlight, within condition",text_glare,0.5429,0.492,0.594
+face failure,"all but highlight, within condition",text_bright,0.4905,0.4291,0.5534
+face failure,"all but highlight, within condition",text_contrast,0.479,0.4157,0.5436
+face failure,"all but highlight, within condition",text_sharp,0.4972,0.4341,0.5596
+face failure,"all but highlight, within condition",card_px,0.4796,0.4186,0.5436
+face failure,"all but highlight, within condition",tilt,0.5275,0.4665,0.5894
+OCR failure (drop>0.20),"all, within condition",face_glare,0.5119,0.4258,0.596
+OCR failure (drop>0.20),"all, within condition",face_bright,0.391,0.3042,0.4883
+OCR failure (drop>0.20),"all, within condition",face_contrast,0.2695,0.1968,0.3498
+OCR failure (drop>0.20),"all, within condition",face_sharp,0.4291,0.3373,0.5253
+OCR failure (drop>0.20),"all, within condition",text_glare,0.4972,0.4113,0.5842
+OCR failure (drop>0.20),"all, within condition",text_bright,0.5744,0.4571,0.6946
+OCR failure (drop>0.20),"all, within condition",text_contrast,0.1626,0.1053,0.2315
+OCR failure (drop>0.20),"all, within condition",text_sharp,0.2209,0.1595,0.291
+OCR failure (drop>0.20),"all, within condition",card_px,0.6648,0.5767,0.7417
+OCR failure (drop>0.20),"all, within condition",tilt,0.4879,0.3977,0.5859
+OCR failure (drop>0.20),highlight only,face_glare,0.6093,0.4971,0.7151
+OCR failure (drop>0.20),highlight only,face_bright,0.5764,0.4622,0.6862
+OCR failure (drop>0.20),highlight only,face_contrast,0.3602,0.2481,0.4738
+OCR failure (drop>0.20),highlight only,face_sharp,0.4343,0.3156,0.5644
+OCR failure (drop>0.20),highlight only,text_glare,0.6659,0.5435,0.7778
+OCR failure (drop>0.20),highlight only,text_bright,0.7443,0.6377,0.8417
+OCR failure (drop>0.20),highlight only,text_contrast,0.2598,0.1576,0.3751
+OCR failure (drop>0.20),highlight only,text_sharp,0.2709,0.1748,0.3825
+OCR failure (drop>0.20),highlight only,card_px,0.445,0.3189,0.5732
+OCR failure (drop>0.20),highlight only,tilt,0.5601,0.4275,0.6804
+OCR failure (drop>0.20),"all but highlight, within condition",face_glare,0.4671,0.355,0.5811
+OCR failure (drop>0.20),"all but highlight, within condition",face_bright,0.3057,0.2015,0.4287
+OCR failure (drop>0.20),"all but highlight, within condition",face_contrast,0.2277,0.1402,0.3343
+OCR failure (drop>0.20),"all but highlight, within condition",face_sharp,0.4267,0.3023,0.5542
+OCR failure (drop>0.20),"all but highlight, within condition",text_glare,0.4195,0.3162,0.5162
+OCR failure (drop>0.20),"all but highlight, within condition",text_bright,0.4963,0.3337,0.6653
+OCR failure (drop>0.20),"all but highlight, within condition",text_contrast,0.1179,0.0543,0.2017
+OCR failure (drop>0.20),"all but highlight, within condition",text_sharp,0.1978,0.1189,0.2865
+OCR failure (drop>0.20),"all but highlight, within condition",card_px,0.766,0.6634,0.8456
+OCR failure (drop>0.20),"all but highlight, within condition",tilt,0.4547,0.3344,0.5865
+OCR failure (acc<0.60),"all, within condition",face_glare,0.5136,0.4276,0.6014
+OCR failure (acc<0.60),"all, within condition",face_bright,0.3751,0.2919,0.4633
+OCR failure (acc<0.60),"all, within condition",face_contrast,0.2984,0.2192,0.3899
+OCR failure (acc<0.60),"all, within condition",face_sharp,0.5007,0.4088,0.5932
+OCR failure (acc<0.60),"all, within condition",text_glare,0.5262,0.4355,0.621
+OCR failure (acc<0.60),"all, within condition",text_bright,0.6356,0.5143,0.7614
+OCR failure (acc<0.60),"all, within condition",text_contrast,0.1764,0.1148,0.2529
+OCR failure (acc<0.60),"all, within condition",text_sharp,0.2458,0.1781,0.3217
+OCR failure (acc<0.60),"all, within condition",card_px,0.6053,0.5021,0.6886
+OCR failure (acc<0.60),"all, within condition",tilt,0.4432,0.3528,0.536
+OCR failure (acc<0.60),highlight only,face_glare,0.6353,0.5246,0.7442
+OCR failure (acc<0.60),highlight only,face_bright,0.4908,0.3746,0.6089
+OCR failure (acc<0.60),highlight only,face_contrast,0.3856,0.2683,0.4969
+OCR failure (acc<0.60),highlight only,face_sharp,0.5292,0.4112,0.6402
+OCR failure (acc<0.60),highlight only,text_glare,0.712,0.6062,0.8077
+OCR failure (acc<0.60),highlight only,text_bright,0.8331,0.747,0.9068
+OCR failure (acc<0.60),highlight only,text_contrast,0.2497,0.1542,0.3516
+OCR failure (acc<0.60),highlight only,text_sharp,0.2991,0.195,0.4045
+OCR failure (acc<0.60),highlight only,card_px,0.3611,0.2512,0.4802
+OCR failure (acc<0.60),highlight only,tilt,0.5075,0.3882,0.6216
+OCR failure (acc<0.60),"all but highlight, within condition",face_glare,0.4263,0.3066,0.5395
+OCR failure (acc<0.60),"all but highlight, within condition",face_bright,0.292,0.1849,0.4066
+OCR failure (acc<0.60),"all but highlight, within condition",face_contrast,0.2357,0.1349,0.3651
+OCR failure (acc<0.60),"all but highlight, within condition",face_sharp,0.4802,0.3443,0.6191
+OCR failure (acc<0.60),"all but highlight, within condition",text_glare,0.3927,0.2797,0.5053
+OCR failure (acc<0.60),"all but highlight, within condition",text_bright,0.4937,0.3035,0.6922
+OCR failure (acc<0.60),"all but highlight, within condition",text_contrast,0.1237,0.0526,0.2209
+OCR failure (acc<0.60),"all but highlight, within condition",text_sharp,0.2076,0.1178,0.3076
+OCR failure (acc<0.60),"all but highlight, within condition",card_px,0.7807,0.688,0.8598
+OCR failure (acc<0.60),"all but highlight, within condition",tilt,0.397,0.2608,0.5352

@@ -1,0 +1,19 @@
+outcome,comparison,auc_diff,low,high,within_auc_diff,within_low,within_high
+face failure,[+ face region] minus [condition only],0.0166,-0.0158,0.05,0.0709,0.0151,0.1252
+face failure,[+ text region] minus [condition only],-0.0007,-0.0192,0.0178,-0.0202,-0.0688,0.0279
+face failure,[+ face region] minus [+ text region],0.0173,-0.0182,0.0527,0.0911,0.0196,0.1616
+face failure,[+ both regions] minus [condition only],0.0276,-0.0073,0.0624,0.0736,0.0188,0.1302
+face failure,[+ geometry] minus [condition only],-0.0128,-0.0203,-0.0058,-0.0573,-0.0847,-0.0314
+face failure,[+ both regions + geometry] minus [condition only],0.0214,-0.0146,0.0572,0.0683,0.0133,0.1243
+OCR failure (drop>0.20),[+ face region] minus [condition only],0.0188,0.0092,0.0293,0.2193,0.1329,0.296
+OCR failure (drop>0.20),[+ text region] minus [condition only],0.0414,0.0247,0.0618,0.3594,0.2994,0.4098
+OCR failure (drop>0.20),[+ face region] minus [+ text region],-0.0226,-0.041,-0.0069,-0.1402,-0.2411,-0.046
+OCR failure (drop>0.20),[+ both regions] minus [condition only],0.0441,0.0269,0.0648,0.3832,0.3282,0.4287
+OCR failure (drop>0.20),[+ geometry] minus [condition only],0.0122,0.005,0.0204,0.1403,0.0512,0.2151
+OCR failure (drop>0.20),[+ both regions + geometry] minus [condition only],0.047,0.0291,0.0683,0.402,0.3552,0.4404
+OCR failure (acc<0.60),[+ face region] minus [condition only],0.0206,0.0105,0.0312,0.2047,0.1217,0.2822
+OCR failure (acc<0.60),[+ text region] minus [condition only],0.0491,0.0292,0.0735,0.363,0.2981,0.4162
+OCR failure (acc<0.60),[+ face region] minus [+ text region],-0.0285,-0.0492,-0.0094,-0.1583,-0.2635,-0.0555
+OCR failure (acc<0.60),[+ both regions] minus [condition only],0.0568,0.0341,0.0837,0.3983,0.3458,0.4427
+OCR failure (acc<0.60),[+ geometry] minus [condition only],0.0036,-0.0038,0.0111,0.0277,-0.0562,0.1063
+OCR failure (acc<0.60),[+ both regions + geometry] minus [condition only],0.0568,0.0338,0.0844,0.3955,0.3417,0.4409

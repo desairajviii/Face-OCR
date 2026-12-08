@@ -1,0 +1,9 @@
+measure,scope,r_face_vs_text,ci_low,ci_high
+glare,pooled,0.4036,0.2238,0.6011
+glare,within condition,0.3261,0.089,0.5736
+bright,pooled,0.8483,0.8231,0.8727
+bright,within condition,0.6496,0.5974,0.7016
+contrast,pooled,0.5616,0.5038,0.616
+contrast,within condition,0.2758,0.2136,0.3376
+sharp,pooled,0.6974,0.6632,0.7288
+sharp,within condition,0.6719,0.6356,0.7067

@@ -1,13 +1,13 @@
 """Rectification and field cropping.
 
 A scan or photo is warped onto the canonical template frame with a perspective
-transform computed from its `doc_quad`; the template's own field boxes can then
-be used directly as crop windows.
+transform computed from its `doc_quad`. The template's field boxes are then moved
+to where the text actually sits (ocr/align.py) and used as crop windows.
 """
 import cv2
 import numpy as np
 
-from ocr.common import get_quad, image_path, load_image_gray, get_text_fields
+from ocr.common import get_quad, image_path, load_image_gray
 from PIL import Image
 
 import os
@@ -23,6 +23,13 @@ def template_size(code: str, filename: str):
         return im.size
 
 
+def homography(source: str, code: str, filename: str, out_size=None) -> np.ndarray:
+    """3x3 matrix taking annotation-frame points of a scan or photo into the template frame."""
+    w, h = out_size or template_size(code, filename)
+    dst = np.array([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]], dtype=np.float32)
+    return cv2.getPerspectiveTransform(get_quad(source, code, filename), dst)
+
+
 def rectify(source: str, code: str, filename: str, out_size=None) -> np.ndarray:
     """Return the grayscale document warped to the template frame.
 
@@ -32,9 +39,7 @@ def rectify(source: str, code: str, filename: str, out_size=None) -> np.ndarray:
     if source == "template":
         return gray
     w, h = out_size or template_size(code, filename)
-    dst = np.array([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]], dtype=np.float32)
-    src = get_quad(source, code, filename)
-    M = cv2.getPerspectiveTransform(src, dst)
+    M = homography(source, code, filename, (w, h))
     return cv2.warpPerspective(gray, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
@@ -53,10 +58,3 @@ def crop_field(rectified: np.ndarray, box) -> np.ndarray:
     crop = rectified[y0:y1, x0:x1]
     bg = int(np.median(crop))
     return cv2.copyMakeBorder(crop, CROP_BORDER, CROP_BORDER, CROP_BORDER, CROP_BORDER, cv2.BORDER_CONSTANT, value=bg)
-
-
-def rectify_and_crop(source: str, code: str, filename: str):
-    """Yield (field_name, ground_truth, crop) for every text field of one document."""
-    fields = get_text_fields(code, filename)
-    rect = rectify(source, code, filename)
-    return [(name, truth, crop_field(rect, box)) for name, box, truth in fields]
