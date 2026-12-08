@@ -3,9 +3,11 @@
     python -m src.analysis.quality [--workers 8]
 
 Each photo and the clean scan of the same document are rectified onto the
-template frame, so the template's face box and field boxes point at the same
-content in both. Every measure is "photo relative to its own scan", which removes
-differences that come from the card's design (white background, amount of text).
+template frame. Text fields are measured inside each image's own aligned box
+(ocr/align.py, the same boxes the OCR reads); the face is measured inside each
+image's own annotated face box carried into the template frame. Every measure is
+"photo relative to its own scan", which removes differences that come from the
+card's design (white background, amount of text).
 
   glare     share of pixels >= GLARE_LEVEL, minus the same share on the scan
   bright    mean grey level, photo minus scan
@@ -22,20 +24,27 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from ocr.common import DOC_TYPES, REPO_ROOT, get_quad, get_text_fields, load_annotations
-from ocr.rectify import rectify
+from ocr.align import aligned_fields
+from ocr.common import DOC_TYPES, REPO_ROOT, get_quad, load_annotations
+from ocr.rectify import homography, rectify
 from src.analysis.outcomes import OUT_DIR
 
 GLARE_LEVEL = 235  # chosen from pixel distributions only, see NOTES.md
 MEASURES = ["glare", "bright", "contrast", "sharp"]
 
 
-def template_face_box(code, filename):
-    for r in load_annotations("template", code)[filename]["regions"]:
+def own_face_box(source, code, filename):
+    """The face box annotated on a scan or photo, carried into the template frame as (x, y, w, h)."""
+    for r in load_annotations(source, code)[filename]["regions"]:
         if r["region_attributes"].get("field_name") == "face":
-            s = r["shape_attributes"]
-            return s["x"], s["y"], s["width"], s["height"]
-    raise KeyError(f"no face box in template {code}/{filename}")
+            sh = r["shape_attributes"]
+            x, y, w, h = sh["x"], sh["y"], sh["width"], sh["height"]
+            pts = np.array([[[x, y], [x + w, y], [x + w, y + h], [x, y + h]]], np.float32)
+            q = cv2.perspectiveTransform(pts, homography(source, code, filename))[0]
+            x0, y0 = np.floor(q.min(axis=0)).astype(int)
+            x1, y1 = np.ceil(q.max(axis=0)).astype(int)
+            return int(x0), int(y0), int(x1 - x0), int(y1 - y0)
+    raise KeyError(f"no face box in {source} {code}/{filename}")
 
 
 def region_stats(img, box):
@@ -45,8 +54,8 @@ def region_stats(img, box):
     return (g >= GLARE_LEVEL).mean(), g.mean(), g.std(), cv2.Laplacian(g, cv2.CV_64F).var()
 
 
-def damage(photo, scan, box):
-    p, s = region_stats(photo, box), region_stats(scan, box)
+def damage(photo, scan, photo_box, scan_box=None):
+    p, s = region_stats(photo, photo_box), region_stats(scan, scan_box or photo_box)
     return {"glare": p[0] - s[0], "bright": p[1] - s[1],
             "contrast": np.log((p[2] + 1) / (s[2] + 1)), "sharp": np.log((p[3] + 1) / (s[3] + 1))}
 
@@ -69,10 +78,12 @@ def measure_document(job):
     cv2.setNumThreads(1)
     photo, scan = rectify("photo", code, filename), rectify("scan", code, filename)
     fields = []
-    for name, box, _ in get_text_fields(code, filename):
-        fields.append({"doc_id": doc_id, "field": name, **damage(photo, scan, box)})
+    for fp, fs in zip(aligned_fields("photo", code, filename, rect=photo), aligned_fields("scan", code, filename, rect=scan)):
+        assert fp.name == fs.name and fp.template_box == fs.template_box
+        fields.append({"doc_id": doc_id, "field": fp.name, **damage(photo, scan, fp.box, fs.box)})
     row = {"doc_id": doc_id}
-    row.update({f"face_{k}": v for k, v in damage(photo, scan, template_face_box(code, filename)).items()})
+    face = damage(photo, scan, own_face_box("photo", code, filename), own_face_box("scan", code, filename))
+    row.update({f"face_{k}": v for k, v in face.items()})
     row.update({f"text_{k}": float(np.mean([f[k] for f in fields])) for k in MEASURES})
     row.update(geometry(code, filename))
     return row, fields

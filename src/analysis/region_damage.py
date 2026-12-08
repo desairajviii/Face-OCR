@@ -3,6 +3,9 @@
     python -m src.analysis.quality          # first, once
     python -m src.analysis.region_damage
 
+Test 3 also reads outputs/ocr_fields_scan.csv and outputs/ocr_fields_photo.csv
+(not committed), so ocr.run_ocr has to have been run for both sources.
+
 The three tests were written down in NOTES.md before any damage measure was
 compared with a failure:
 

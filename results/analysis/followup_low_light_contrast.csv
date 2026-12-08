@@ -1,0 +1,7 @@
+compared within,both_observed,both_expected,permutation_p
+nothing (all low-light photos),8,2.72,0.0018
+2 contrast-loss groups,8,3.74,0.0106
+3 contrast-loss groups,8,3.89,0.0135
+4 contrast-loss groups,8,4.26,0.0227
+document type,8,3.55,0.006
+3 contrast-loss groups and document type,8,4.08,0.0148
