@@ -55,16 +55,18 @@ def compute_correlation(merged: pd.DataFrame):
         print(f"{condition:20s} r={r:.3f}, p={p:.4f}, 95% CI=({lo:.3f}, {hi:.3f}), n={len(group)}")
 
 
-def compute_2x2_table(merged: pd.DataFrame, ocr_fail_threshold: float = 0.5):
+def compute_2x2_table(merged: pd.DataFrame, ocr_fail_threshold: float = 0.2):
     """
     2x2 outcome table (both fail / only face / only OCR / neither), per condition.
-    ocr_fail_threshold: ocr_char_acc below this counts as an OCR 'failure'.
+    ocr_fail_threshold: OCR counts as a failure when ocr_drop (clean-scan accuracy
+    minus photo accuracy) exceeds this threshold, i.e. the photo made things worse
+    by more than this amount relative to its own clean scan.
     """
     merged = merged.copy()
     merged["face_fail"] = merged["face_top1_hit"] == 0
-    merged["ocr_fail"] = merged["ocr_char_acc"] < ocr_fail_threshold
+    merged["ocr_fail"] = merged["ocr_drop"] > ocr_fail_threshold
 
-    print(f"=== 2x2 outcome table (OCR fail threshold: char_acc < {ocr_fail_threshold}) ===")
+    print(f"=== 2x2 outcome table (OCR fail threshold: ocr_drop > {ocr_fail_threshold}) ===")
     for condition, group in merged.groupby("condition"):
         both_fail = ((group["face_fail"]) & (group["ocr_fail"])).sum()
         only_face = ((group["face_fail"]) & (~group["ocr_fail"])).sum()
