@@ -29,7 +29,7 @@ from ocr.common import DOC_TYPES, REPO_ROOT, get_quad, load_annotations
 from ocr.rectify import homography, rectify
 from src.analysis.outcomes import OUT_DIR
 
-GLARE_LEVEL = 235  # chosen from pixel distributions only, see NOTES.md
+GLARE_LEVEL = 235  # chosen from pixel distributions only, see README.md
 MEASURES = ["glare", "bright", "contrast", "sharp"]
 
 

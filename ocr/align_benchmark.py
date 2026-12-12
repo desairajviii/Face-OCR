@@ -2,7 +2,7 @@
 
     PYTHONPATH=. python -m ocr.align_benchmark --amps 12 20 --docs 3
 
-This is how the alignment tolerance and peak threshold were chosen (NOTES.md).
+This is how the alignment tolerance and peak threshold were chosen (see README.md).
 Needs the template images. "no align" and "aligned" are the share of fields whose
 box is within 0.25 box heights of the true position without and with alignment.
 """

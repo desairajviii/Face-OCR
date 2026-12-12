@@ -1,7 +1,7 @@
 """Shared constants and helpers for the OCR branch (Naman).
 
 Everything that depends on the dataset layout lives here so rectify.py and
-run_ocr.py stay small. Layout (verified against the real files, see NOTES.md):
+run_ocr.py stay small. Layout (verified against the real files, see README.md):
 
     <DATA_ROOT>/{templates,scan_upright,photo}/images/<CODE>/NN.jpg
     <DATA_ROOT>/{templates,scan_upright,photo}/annotations/<CODE>.json   (VIA format)

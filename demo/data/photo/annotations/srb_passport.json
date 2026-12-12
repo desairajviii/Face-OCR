@@ -1,0 +1,45 @@
+{
+ "_via_img_metadata": {
+  "69.jpg2680251": {
+   "filename": "69.jpg",
+   "size": 2680251,
+   "regions": [
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 496,
+      "y": 1608,
+      "width": 277,
+      "height": 363
+     },
+     "region_attributes": {
+      "field_name": "face",
+      "value": "",
+      "features": {}
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "polygon",
+      "all_points_x": [
+       467,
+       1960,
+       1887,
+       281
+      ],
+      "all_points_y": [
+       1263,
+       1477,
+       2503,
+       2290
+      ]
+     },
+     "region_attributes": {
+      "field_name": "doc_quad"
+     }
+    }
+   ],
+   "file_attributes": {}
+  }
+ }
+}

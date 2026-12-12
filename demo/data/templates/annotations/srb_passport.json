@@ -1,0 +1,301 @@
+{
+ "_via_img_metadata": {
+  "69.jpg1542366": {
+   "filename": "69.jpg",
+   "size": 1542366,
+   "regions": [
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 80,
+      "y": 372,
+      "width": 542,
+      "height": 676
+     },
+     "region_attributes": {
+      "field_name": "photo",
+      "value": ""
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1344,
+      "y": 970,
+      "width": 319,
+      "height": 141
+     },
+     "region_attributes": {
+      "field_name": "signature",
+      "value": ""
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 660,
+      "y": 863,
+      "width": 643,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "authority",
+      "value": "MUP R SRBIJE, PU U KIKINDI",
+      "features": {
+       "descenders": true
+      }
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 662,
+      "y": 554,
+      "width": 227,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "birth_date",
+      "value": "05.03.1974"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 940,
+      "y": 642,
+      "width": 629,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "birth_place",
+      "value": "MUP R SRBIJE, PU U KIKINDI",
+      "features": {
+       "descenders": true
+      }
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 942,
+      "y": 210,
+      "width": 92,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "code",
+      "value": "SRB"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 661,
+      "y": 1044,
+      "width": 230,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "expiry_date",
+      "value": "23.10.2029"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 661,
+      "y": 642,
+      "width": 91,
+      "height": 33
+     },
+     "region_attributes": {
+      "field_name": "gender",
+      "value": "Ž / F",
+      "features": {
+       "ascenders": true
+      }
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1392,
+      "y": 554,
+      "width": 328,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "id_number",
+      "value": "0503974212518"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 661,
+      "y": 956,
+      "width": 230,
+      "height": 32
+     },
+     "region_attributes": {
+      "field_name": "issue_date",
+      "value": "23.10.2019"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 88,
+      "y": 1227,
+      "width": 1990,
+      "height": 45
+     },
+     "region_attributes": {
+      "field_name": "mrz_line0",
+      "value": "P<SRBNIKOLIC<<BOSILJKA<<<<<<<<<<<<<<<<<<<<<<"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 87,
+      "y": 1338,
+      "width": 1991,
+      "height": 49
+     },
+     "region_attributes": {
+      "field_name": "mrz_line1",
+      "value": "1289948078SRB7403057F29102310503974212518<18"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 663,
+      "y": 383,
+      "width": 218,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "name",
+      "value": "BOSILJKA"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 661,
+      "y": 465,
+      "width": 189,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "nationality",
+      "value": "SRPSKO"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1393,
+      "y": 210,
+      "width": 225,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "number",
+      "value": "128994807"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 661,
+      "y": 731,
+      "width": 412,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "residence_line0",
+      "value": "LJUBE ČUPE, MOL",
+      "features": {
+       "descenders": true,
+       "ascenders": true
+      }
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 662,
+      "y": 772,
+      "width": 379,
+      "height": 35
+     },
+     "region_attributes": {
+      "field_name": "residence_line1",
+      "value": "GRAHOVSKA 514"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 661,
+      "y": 293,
+      "width": 182,
+      "height": 33
+     },
+     "region_attributes": {
+      "field_name": "surname",
+      "value": "NIKOLIĆ",
+      "features": {
+       "ascenders": true
+      }
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 662,
+      "y": 209,
+      "width": 25,
+      "height": 35
+     },
+     "region_attributes": {
+      "field_name": "type",
+      "value": "P"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1850,
+      "y": 965,
+      "width": 225,
+      "height": 34
+     },
+     "region_attributes": {
+      "field_name": "expiry_date2",
+      "value": "23.10.2029"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 169,
+      "y": 480,
+      "width": 380,
+      "height": 518
+     },
+     "region_attributes": {
+      "field_name": "face",
+      "value": "",
+      "features": {}
+     }
+    }
+   ],
+   "file_attributes": {}
+  }
+ }
+}

@@ -6,7 +6,7 @@
 Test 3 also reads outputs/ocr_fields_scan.csv and outputs/ocr_fields_photo.csv
 (not committed), so ocr.run_ocr has to have been run for both sources.
 
-The three tests were written down in NOTES.md before any damage measure was
+The three tests were written down before any damage measure was
 compared with a failure:
 
   1. Within a condition, do face-region and text-region damage go together?
