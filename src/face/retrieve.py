@@ -2,7 +2,7 @@ import csv
 import json
 from pathlib import Path
 import torch
-from facenet_pytorch import MTCNN, InceptionResnetV1
+from facenet_pytorch import InceptionResnetV1
 from PIL import Image, ImageOps
 import numpy as np
 
@@ -10,7 +10,6 @@ from src.analysis.conditions import get_condition
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-mtcnn = MTCNN(image_size=160, margin=20, device=device)
 resnet = InceptionResnetV1(pretrained="vggface2").eval().to(device)
 
 DOC_TYPES = [
@@ -152,15 +151,3 @@ def run_clean_scan_evaluation(scan_dir: str, gallery: dict, out_csv_path: str):
         writer.writerows(rows)
 
     print(f"Done. Wrote {len(rows)} rows to {out_csv_path}")
-
-
-def embed_image(image_path: str):
-    img = Image.open(image_path)
-    img = ImageOps.exif_transpose(img)
-    img = img.convert("RGB")
-    face_tensor = mtcnn(img)
-    if face_tensor is None:
-        return None
-    with torch.no_grad():
-        embedding = resnet(face_tensor.unsqueeze(0).to(device))
-    return embedding.squeeze(0).cpu()
