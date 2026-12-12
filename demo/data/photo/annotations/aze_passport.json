@@ -1,0 +1,86 @@
+{
+ "_via_img_metadata": {
+  "69.jpg2379610": {
+   "filename": "69.jpg",
+   "size": 2379610,
+   "regions": [
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 189,
+      "y": 1786,
+      "width": 263,
+      "height": 338
+     },
+     "region_attributes": {
+      "field_name": "face",
+      "value": "",
+      "features": {}
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "polygon",
+      "all_points_x": [
+       41,
+       1760,
+       1769,
+       29
+      ],
+      "all_points_y": [
+       1469,
+       1480,
+       2688,
+       2685
+      ]
+     },
+     "region_attributes": {
+      "field_name": "doc_quad"
+     }
+    }
+   ],
+   "file_attributes": {}
+  },
+  "87.jpg3265764": {
+   "filename": "87.jpg",
+   "size": 3265764,
+   "regions": [
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 279,
+      "y": 1504,
+      "width": 320,
+      "height": 389
+     },
+     "region_attributes": {
+      "field_name": "face",
+      "value": "",
+      "features": {}
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "polygon",
+      "all_points_x": [
+       65,
+       2107,
+       2157,
+       74
+      ],
+      "all_points_y": [
+       1105,
+       1127,
+       2533,
+       2593
+      ]
+     },
+     "region_attributes": {
+      "field_name": "doc_quad"
+     }
+    }
+   ],
+   "file_attributes": {}
+  }
+ }
+}

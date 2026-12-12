@@ -1,0 +1,23 @@
+check,scope,value,ci_low,ci_high,n
+face accuracy on clean scan,cloth_bg,0.9,,,100
+face accuracy on clean scan,highlight,0.93,,,100
+face accuracy on clean scan,keyboard_bg,0.94,,,100
+face accuracy on clean scan,low_light,0.925,,,200
+face accuracy on clean scan,outdoors,0.9,,,100
+face accuracy on clean scan,projective_dist,0.955,,,200
+face accuracy on clean scan,table_bg,0.93,,,100
+face accuracy on clean scan,text_docs_bg,0.93,,,100
+face accuracy on clean scan,all,0.929,,,1000
+photo face failures also missed on clean scan,all,45.0,,,148
+photo face failures also missed on clean scan,outside highlight,42.0,,,117
+"r(face similarity drop, OCR drop)",within condition,0.072,-0.0073,0.1556,826
+"r(face similarity drop, OCR drop)",low_light,0.2532,0.0936,0.4121,162
+"r(face similarity drop, OCR drop)",highlight,0.0071,-0.2574,0.2846,65
+"r(face similarity drop, OCR drop)",projective_dist,-0.0155,-0.1403,0.138,164
+AUC of tilt for face failure,projective_dist,0.5621,,,200
+"face accuracy, tilt > 20 degrees",projective_dist,0.7907,,,86
+"face accuracy, tilt <= 20 degrees",projective_dist,0.8772,,,114
+"r(face_glare, text_glare)",low_light,0.4443,,,200
+"r(face_bright, text_bright)",low_light,0.668,,,200
+"r(face_contrast, text_contrast)",low_light,0.6559,,,200
+"r(face_sharp, text_sharp)",low_light,0.6074,,,200

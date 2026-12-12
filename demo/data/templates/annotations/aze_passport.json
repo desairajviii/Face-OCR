@@ -1,0 +1,600 @@
+{
+ "_via_img_metadata": {
+  "69.jpg1436809": {
+   "filename": "69.jpg",
+   "size": 1436809,
+   "regions": [
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 654,
+      "y": 195,
+      "width": 62,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "type",
+      "value": "PC"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 917,
+      "y": 195,
+      "width": 93,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "code",
+      "value": "AZE"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1395,
+      "y": 191,
+      "width": 252,
+      "height": 38
+     },
+     "region_attributes": {
+      "field_name": "number",
+      "value": "C14507227"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 651,
+      "y": 291,
+      "width": 398,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "surname",
+      "value": "GULMAMMADOV"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 651,
+      "y": 352,
+      "width": 398,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "surname_eng",
+      "value": "GULMAMMADOV"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 651,
+      "y": 452,
+      "width": 418,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "name",
+      "value": "DURNA AFIQ QIZI"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 657,
+      "y": 517,
+      "width": 173,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "name_eng",
+      "value": "DURNA"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 656,
+      "y": 620,
+      "width": 658,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "nationality/nationality_eng",
+      "value": "AZƏRBAYCAN/AZERBAIJAN"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 654,
+      "y": 725,
+      "width": 241,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "birth_date",
+      "value": "28.03.1980"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1052,
+      "y": 725,
+      "width": 217,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "id_number",
+      "value": "G42T8FU"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1543,
+      "y": 719,
+      "width": 81,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "gender",
+      "value": "Q/F"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 655,
+      "y": 820,
+      "width": 451,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "birth_place",
+      "value": "AZƏRBAYCAN/AZE"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 659,
+      "y": 922,
+      "width": 241,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "issue_date",
+      "value": "10.06.2013"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1053,
+      "y": 922,
+      "width": 244,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "expiry_date",
+      "value": "09.06.2023"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 654,
+      "y": 1018,
+      "width": 559,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "authority",
+      "value": "DAXİLİ İŞLƏR NAZİRLİYİ",
+      "features": {
+       "ascenders": true,
+       "descenders": true
+      }
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 653,
+      "y": 1079,
+      "width": 784,
+      "height": 39
+     },
+     "region_attributes": {
+      "field_name": "authority_eng",
+      "value": "MINISTRY OF INTERNAL AFFAIRS"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 110,
+      "y": 1234,
+      "width": 1922,
+      "height": 45
+     },
+     "region_attributes": {
+      "field_name": "mrz_line0",
+      "value": "PCAZEGULMAMMADOV<<DURNA<<<<<<<<<<<<<<<<<<<<<"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 112,
+      "y": 1333,
+      "width": 1926,
+      "height": 47
+     },
+     "region_attributes": {
+      "field_name": "mrz_line1",
+      "value": "C145072270AZE8003281F2306094G42T8FU<<<<<<<80"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1513,
+      "y": 986,
+      "width": 361,
+      "height": 107
+     },
+     "region_attributes": {
+      "field_name": "signature",
+      "value": ""
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 125,
+      "y": 302,
+      "width": 451,
+      "height": 571
+     },
+     "region_attributes": {
+      "field_name": "photo",
+      "value": ""
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 246,
+      "y": 1035,
+      "width": 178,
+      "height": 28
+     },
+     "region_attributes": {
+      "field_name": "expiry_date_2",
+      "value": "09.06.2023"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 213,
+      "y": 410,
+      "width": 286,
+      "height": 412
+     },
+     "region_attributes": {
+      "field_name": "face",
+      "value": "",
+      "features": {}
+     }
+    }
+   ],
+   "file_attributes": {}
+  },
+  "87.jpg1393711": {
+   "filename": "87.jpg",
+   "size": 1393711,
+   "regions": [
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 654,
+      "y": 195,
+      "width": 62,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "type",
+      "value": "PC"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 917,
+      "y": 195,
+      "width": 93,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "code",
+      "value": "AZE"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1395,
+      "y": 191,
+      "width": 252,
+      "height": 38
+     },
+     "region_attributes": {
+      "field_name": "number",
+      "value": "C74094438"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 651,
+      "y": 291,
+      "width": 313,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "surname",
+      "value": "RƏSULZADƏ"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 651,
+      "y": 352,
+      "width": 302,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "surname_eng",
+      "value": "RASULZADE"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 651,
+      "y": 452,
+      "width": 502,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "name",
+      "value": "FƏXRIYYƏ AQIL QIZI"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 654,
+      "y": 517,
+      "width": 285,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "name_eng",
+      "value": "FAKHRIYYA"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 656,
+      "y": 620,
+      "width": 661,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "nationality/nationality_eng",
+      "value": "AZƏRBAYCAN/AZERBAIJAN"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 649,
+      "y": 725,
+      "width": 246,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "birth_date",
+      "value": "08.09.1969"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1052,
+      "y": 725,
+      "width": 215,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "id_number",
+      "value": "04CZ4KX"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1543,
+      "y": 719,
+      "width": 81,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "gender",
+      "value": "Q/F"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 655,
+      "y": 820,
+      "width": 451,
+      "height": 37
+     },
+     "region_attributes": {
+      "field_name": "birth_place",
+      "value": "AZƏRBAYCAN/AZE"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 659,
+      "y": 922,
+      "width": 241,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "issue_date",
+      "value": "25.05.2011"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1053,
+      "y": 922,
+      "width": 244,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "expiry_date",
+      "value": "24.05.2021"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 654,
+      "y": 1019,
+      "width": 554,
+      "height": 36
+     },
+     "region_attributes": {
+      "field_name": "authority",
+      "value": "DAXİLİ İŞLƏR NAZİRLİYİ",
+      "features": {
+       "ascenders": true,
+       "descenders": true
+      }
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 653,
+      "y": 1079,
+      "width": 784,
+      "height": 39
+     },
+     "region_attributes": {
+      "field_name": "authority_eng",
+      "value": "MINISTRY OF INTERNAL AFFAIRS"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 110,
+      "y": 1234,
+      "width": 1922,
+      "height": 45
+     },
+     "region_attributes": {
+      "field_name": "mrz_line0",
+      "value": "PCAZERASULZADE<<FAKHRIYYA<<<<<<<<<<<<<<<<<<<"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 112,
+      "y": 1333,
+      "width": 1920,
+      "height": 48
+     },
+     "region_attributes": {
+      "field_name": "mrz_line1",
+      "value": "C740944385AZE6909080F210524204CZ4KX<<<<<<<26"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 1642,
+      "y": 940,
+      "width": 212,
+      "height": 149
+     },
+     "region_attributes": {
+      "field_name": "signature",
+      "value": ""
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 125,
+      "y": 307,
+      "width": 451,
+      "height": 571
+     },
+     "region_attributes": {
+      "field_name": "photo",
+      "value": ""
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 246,
+      "y": 1035,
+      "width": 178,
+      "height": 28
+     },
+     "region_attributes": {
+      "field_name": "expiry_date_2",
+      "value": "24.05.2021"
+     }
+    },
+    {
+     "shape_attributes": {
+      "name": "rect",
+      "x": 217,
+      "y": 407,
+      "width": 312,
+      "height": 420
+     },
+     "region_attributes": {
+      "field_name": "face",
+      "value": "",
+      "features": {}
+     }
+    }
+   ],
+   "file_attributes": {}
+  }
+ }
+}

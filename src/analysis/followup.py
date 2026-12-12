@@ -1,4 +1,4 @@
-"""Follow-up checks added after the field-alignment fix (labelled exploratory in NOTES.md).
+"""Follow-up checks added after the field-alignment fix (exploratory, see README.md).
 
     python -m src.analysis.followup
 
